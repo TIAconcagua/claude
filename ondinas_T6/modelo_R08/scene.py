@@ -277,6 +277,18 @@ for i in range(len(E)-1):
     seg_box(f'gc_vidro_{i}', a, b, 0.016, 0.03, 1.10, M['glass'], off=0.06)
     seg_box(f'gc_perfil_{i}', a, b, 0.06, -0.02, 0.06, M['alu'], off=0.06)
     seg_box(f'borda_laje_{i}', a, b, 0.12, -0.25, 0.0, M['slab'], off=0.0)
+t_ = D['terraco']
+prism('terraco', t_['ext'], [], -0.25, -0.02, M['sacada'])
+prism('terraco_laje_sup', t_['ext'], [], 2.80, 3.05, M['slab'])
+E2 = D['edge2']
+for i in range(len(E2)-1):
+    a, b = E2[i], E2[i+1]
+    seg_box(f'gc2_vidro_{i}', a, b, 0.016, 0.03, 1.10, M['glass'], off=-0.06)
+    seg_box(f'gc2_perfil_{i}', a, b, 0.06, -0.02, 0.06, M['alu'], off=-0.06)
+    seg_box(f'borda2_laje_{i}', a, b, 0.12, -0.25, 0.0, M['slab'])
+    seg_box(f'borda2_sup_{i}', a, b, 0.12, 2.80, 3.05, M['slab'])
+for i in range(len(E)-1):
+    seg_box(f'borda_sup_{i}', E[i], E[i+1], 0.12, 2.80, 3.05, M['slab'])
 # exterior ground far below
 bpy.ops.mesh.primitive_plane_add(size=400, location=(8, -50, -11)); g = bpy.context.active_object; g.data.materials.append(M['ground'])
 
@@ -420,8 +432,8 @@ sc.view_settings.exposure = float(ARGS[4]) if len(ARGS) > 4 else 1.0
 
 CAMS = {
     # name: (pos, target, lens_mm, shift_y)
-    'living': ((8.35, 7.55, 1.40), (12.2, 3.95, 1.40), 19, -0.06),
-    'suite': ((3.55, 4.55, 1.40), (7.90, 4.15, 1.40), 19, -0.06),
+    'living': ((9.80, 8.45, 1.40), (10.70, 3.50, 1.40), 18, -0.05),   # porta de entrada -> sacada/rua
+    'suite': ((7.45, 6.80, 1.40), (3.40, 2.75, 1.40), 18, -0.05),     # porta da suite -> PJ2/J02/fachada
 }
 pos, tgt, lens, shy = CAMS[CAM]
 cd = bpy.data.cameras.new('cam'); cd.lens = lens; cd.sensor_width = 36; cd.shift_y = shy
