@@ -332,20 +332,33 @@ for k2, ang in enumerate((45, 135, 225, 315)):
         for dy in (-0.18, 0.18):
             px = cx + math.cos(rz)*dx - math.sin(rz)*dy; py = cy + math.sin(rz)*dx + math.cos(rz)*dy
             box(f'cadeira_pe_{k2}', (px, py, 0.21), (0.03, 0.03, 0.42), M['oak_light'], rz, 0.004)
-# KITCHEN: north run (x 11.62-13.28, y 6.90-7.49), east run (x 12.68-13.28, y 5.04-6.87)
-box('coz_norte_base', (12.45, 7.20, 0.44), (1.66, 0.58, 0.80), M['cab'], 0, 0.003)
-box('coz_norte_tampo', (12.45, 7.19, 0.87), (1.66, 0.62, 0.03), M['quartz'], 0, 0.002)
-box('coz_leste_base', (12.98, 5.95, 0.44), (0.58, 1.83, 0.80), M['cab'], 0, 0.003)
-box('coz_leste_tampo', (12.97, 5.955, 0.87), (0.62, 1.83, 0.03), M['quartz'], 0, 0.002)
-box('coz_rodape', (12.98, 5.95, 0.05), (0.52, 1.80, 0.10), M['alu'], 0, 0)
-for yy in (5.30, 5.75, 6.20, 6.62):
+# KITCHEN (nova proposta): parede atras da antiga geladeira removida (x 10.55-11.57);
+# torre de quentes + geladeira na parede norte, bancada molhada/coccao na parede leste (divisa), ilha com banquetas
+box('coz_torre', (12.515, 7.18, 1.10), (1.53, 0.60, 2.20), M['cab'], 0, 0.003)
+for xx in (11.95, 12.55, 13.05):
+    box('coz_torre_puxador', (xx, 6.875, 1.10), (0.012, 0.012, 1.20), M['alu'], 0, 0)
+box('forno', (12.25, 6.877, 1.20), (0.58, 0.01, 0.58), M['blackglass'], 0, 0.002)
+box('micro', (12.25, 6.877, 1.62), (0.58, 0.01, 0.38), M['blackglass'], 0, 0.002)
+box('coz_leste_base', (12.98, 5.96, 0.44), (0.58, 1.80, 0.80), M['cab'], 0, 0.003)
+box('coz_leste_tampo', (12.97, 5.96, 0.87), (0.62, 1.82, 0.03), M['quartz'], 0, 0.002)
+box('coz_frontao', (13.265, 5.96, 1.18), (0.02, 1.82, 0.60), M['quartz'], 0, 0.002)
+for yy in (5.25, 5.70, 6.15, 6.60):
     box('coz_puxador', (12.675, yy, 0.80), (0.01, 0.30, 0.012), M['alu'], 0, 0)
-box('cuba', (12.98, 6.55, 0.86), (0.40, 0.50, 0.02), M['steel'], 0, 0.004)
-cyl('torneira', (13.18, 6.55, 0.99), 0.012, 0.24, M['steel'], 16, 0)
-box('cooktop', (12.97, 5.58, 0.887), (0.50, 0.58, 0.006), M['blackglass'], 0, 0.002)
-box('coz_norte2_base', (11.12, 7.07, 0.44), (0.84, 0.78, 0.80), M['cab'], 0, 0.003)
-box('coz_norte2_tampo', (11.12, 7.07, 0.87), (0.86, 0.80, 0.03), M['quartz'], 0, 0.002)
-box('coz_superior', (12.45, 7.31, 1.90), (1.66, 0.35, 0.70), M['cab'], 0, 0.003)
+box('cuba', (12.98, 6.35, 0.86), (0.40, 0.55, 0.02), M['steel'], 0, 0.004)
+cyl('torneira', (13.18, 6.35, 0.99), 0.012, 0.24, M['steel'], 16, 0)
+box('cooktop', (12.97, 5.45, 0.887), (0.50, 0.60, 0.006), M['blackglass'], 0, 0.002)
+box('coifa', (12.98, 5.45, 2.20), (0.50, 0.60, 0.10), M['steel'], 0, 0.003)
+box('coz_superior', (13.10, 6.35, 1.85), (0.35, 0.70, 0.60), M['cab'], 0, 0.003)
+# ilha 0,75 x 1,00 com tampo em balanco para banquetas (lado oeste)
+box('ilha_base', (11.375, 6.30, 0.44), (0.60, 1.00, 0.86), M['cab'], 0, 0.003)
+box('ilha_tampo', (11.30, 6.30, 0.885), (0.80, 1.08, 0.04), M['quartz'], 0, 0.003)
+for k2, yy in enumerate((6.00, 6.55)):
+    cyl(f'banqueta_assento_{k2}', (10.76, yy, 0.65), 0.17, 0.05, M['boucle'], 32, 0.01)
+    cyl(f'banqueta_pe_{k2}', (10.76, yy, 0.32), 0.02, 0.62, M['alu'], 12, 0)
+    cyl(f'banqueta_base_{k2}', (10.76, yy, 0.01), 0.16, 0.02, M['alu'], 32, 0.003)
+for k2, yy in enumerate((6.05, 6.55)):
+    cyl(f'pendente_{k2}', (11.30, yy, 1.85), 0.11, 0.16, M['ceramic'], 32, 0.01)
+    cyl(f'pendente_fio_{k2}', (11.30, yy, 2.27), 0.003, 0.68, M['alu'], 8, 0)
 # SACADA: duas poltronas externas (hachuras na planta) + vaso
 for k2, (x, y) in enumerate(((11.55, 3.35), (12.30, 3.50))):
     box(f'poltrona_ext_{k2}', (x, y, 0.22), (0.62, 0.62, 0.40), M['oak'], math.radians(-20), 0.03, 3)
@@ -433,7 +446,7 @@ sc.view_settings.exposure = float(ARGS[4]) if len(ARGS) > 4 else 1.0
 CAMS = {
     # name: (pos, target, lens_mm, shift_y)
     'living': ((9.80, 8.45, 1.40), (10.70, 3.50, 1.40), 18, -0.05),   # porta de entrada -> sacada/rua
-    'suite': ((7.45, 6.80, 1.40), (3.40, 2.75, 1.40), 18, -0.05),     # porta da suite -> PJ2/J02/fachada
+    'suite': ((7.45, 6.80, 1.40), (3.40, 2.75, 1.40), 18, -0.05),     # porta da suite -> PJ2/PJ3(ex-J02)/fachada
 }
 pos, tgt, lens, shy = CAMS[CAM]
 cd = bpy.data.cameras.new('cam'); cd.lens = lens; cd.sensor_width = 36; cd.shift_y = shy
